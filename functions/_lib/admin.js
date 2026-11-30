@@ -25,7 +25,16 @@ export async function verifyAdminToken(request, env, options = {}) {
 }
 export async function adminPasswordHash(env) {
   let rows;
-  try { rows = await supabaseFetch(env, "/rest/v1/app_settings?key=eq.admin_password&select=value", {}, true); } catch (error) { throw Object.assign(new Error("admin_password_store_unavailable"), { status: 503, cause: error }); }
+  try {
+    rows = await supabaseFetch(env, "/rest/v1/app_settings?key=eq.admin_password&select=value", {}, true);
+  } catch (error) {
+    // The default account is a server-side first-login bridge. If the optional
+    // custom hash is not configured and the settings row cannot be read, keep
+    // the bridge available so an administrator can enter the dashboard and
+    // repair the settings connection. A configured hash never falls back.
+    if (!env.ADMIN_PASSWORD_HASH) return DEFAULT_ADMIN_HASH;
+    throw Object.assign(new Error("admin_password_store_unavailable"), { status: 503, cause: error });
+  }
   const value = rows?.[0]?.value?.hash;
   if (value) return value;
   return env.ADMIN_PASSWORD_HASH || DEFAULT_ADMIN_HASH;
