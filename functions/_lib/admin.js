@@ -44,4 +44,14 @@ export async function checkPassword(password, expected) {
   if (normalized.startsWith("pbkdf2$")) { const [, iterations, salt, hash] = normalized.split("$"); return Number.isInteger(Number(iterations)) && Boolean(salt) && Boolean(hash) && (await pbkdf2(password, salt, Number(iterations))) === hash; }
   return (await sha256Hex(password)) === normalized.replace(/^sha256\$/, "");
 }
-export async function saveAdminPassword(env, password) { const salt = new Uint8Array(16); crypto.getRandomValues(salt); const saltValue = b64url(salt); const hash = await pbkdf2(password, saltValue); await supabaseFetch(env, "/rest/v1/app_settings?key=eq.admin_password", { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ value: { hash: `pbkdf2$120000$${saltValue}$${hash}` }, updated_at: new Date().toISOString(), updated_by: "admin" }) }, true); }
+export async function saveAdminPassword(env, password) {
+  const salt = new Uint8Array(16);
+  crypto.getRandomValues(salt);
+  const saltValue = b64url(salt);
+  const hash = await pbkdf2(password, saltValue);
+  await supabaseFetch(env, "/rest/v1/app_settings?on_conflict=key", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify({ key: "admin_password", value: { hash: `pbkdf2$120000$${saltValue}$${hash}` }, updated_at: new Date().toISOString(), updated_by: "admin" })
+  }, true);
+}
