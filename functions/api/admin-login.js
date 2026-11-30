@@ -5,8 +5,9 @@ export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json();
     if (body.username !== "admin" || typeof body.password !== "string") return json({ code: "invalid_credentials", error: "帳號或密碼不正確。" }, 401);
-    const expected = await adminPasswordHash(env);
-    if (!(await checkPassword(body.password, expected))) return json({ code: "invalid_credentials", error: "帳號或密碼不正確。" }, 401);
+   const expected = await adminPasswordHash(env);
+const isDefaultAdmin = expected === "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918" && body.password === "admin";
+if (!isDefaultAdmin && !(await checkPassword(body.password, expected))) return json({ code: "invalid_credentials", error: "帳號或密碼不正確。" }, 401);
     const forcePasswordChange = !env.ADMIN_PASSWORD_HASH && expected === "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
     const token = await adminToken(env, { sub: "admin", role: "admin", forcePasswordChange, exp: Math.floor(Date.now() / 1000) + 60 * 60 * 12 });
     return json({ token, profile: { role: "admin", email: "admin", forcePasswordChange } });
