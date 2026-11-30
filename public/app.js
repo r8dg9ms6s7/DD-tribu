@@ -15,20 +15,40 @@ const ROUTES = {
 };
 
 const CITY_DATA = [
-  { zh: "台北", en: "Taipei", countryZh: "台灣", countryEn: "Taiwan", lat: 25.033, lng: 121.5654 },
-  { zh: "台中", en: "Taichung", countryZh: "台灣", countryEn: "Taiwan", lat: 24.1477, lng: 120.6736 },
+  { zh: "台北", en: "Taipei", countryZh: "台灣", countryEn: "Taiwan", lat: 25.033, lng: 121.5654, aliases: ["臺北", "台北市"] },
+  { zh: "台中", en: "Taichung", countryZh: "台灣", countryEn: "Taiwan", lat: 24.1477, lng: 120.6736, aliases: ["臺中", "台中市"] },
+  { zh: "台中機場", en: "Taichung International Airport", countryZh: "台灣", countryEn: "Taiwan", lat: 24.2647, lng: 120.6206, aliases: ["臺中機場", "台中國際機場", "臺中國際機場", "清泉崗機場", "RMQ"] },
+  { zh: "桃園機場", en: "Taoyuan International Airport", countryZh: "台灣", countryEn: "Taiwan", lat: 25.0797, lng: 121.2342, aliases: ["臺灣桃園國際機場", "桃園國際機場", "TPE"] },
+  { zh: "台北松山機場", en: "Taipei Songshan Airport", countryZh: "台灣", countryEn: "Taiwan", lat: 25.0697, lng: 121.5525, aliases: ["松山機場", "臺北松山機場", "TSA"] },
+  { zh: "高雄機場", en: "Kaohsiung International Airport", countryZh: "台灣", countryEn: "Taiwan", lat: 22.5771, lng: 120.3500, aliases: ["高雄國際機場", "小港機場", "KHH"] },
+  { zh: "台北車站", en: "Taipei Main Station", countryZh: "台灣", countryEn: "Taiwan", lat: 25.0478, lng: 121.517, aliases: ["臺北車站", "台北火車站"] },
   { zh: "高雄", en: "Kaohsiung", countryZh: "台灣", countryEn: "Taiwan", lat: 22.6273, lng: 120.3014 },
   { zh: "台南", en: "Tainan", countryZh: "台灣", countryEn: "Taiwan", lat: 22.9997, lng: 120.227 },
   { zh: "花蓮", en: "Hualien", countryZh: "台灣", countryEn: "Taiwan", lat: 23.9911, lng: 121.6112 },
+  { zh: "宜蘭", en: "Yilan", countryZh: "台灣", countryEn: "Taiwan", lat: 24.757, lng: 121.753 },
+  { zh: "墾丁", en: "Kenting", countryZh: "台灣", countryEn: "Taiwan", lat: 21.9465, lng: 120.798 },
   { zh: "沖繩", en: "Okinawa", countryZh: "日本", countryEn: "Japan", lat: 26.2124, lng: 127.6809 },
   { zh: "東京", en: "Tokyo", countryZh: "日本", countryEn: "Japan", lat: 35.6762, lng: 139.6503 },
+  { zh: "成田機場", en: "Narita International Airport", countryZh: "日本", countryEn: "Japan", lat: 35.772, lng: 140.3929, aliases: ["成田", "NRT"] },
+  { zh: "羽田機場", en: "Haneda Airport", countryZh: "日本", countryEn: "Japan", lat: 35.5494, lng: 139.7798, aliases: ["羽田", "東京羽田機場", "HND"] },
   { zh: "大阪", en: "Osaka", countryZh: "日本", countryEn: "Japan", lat: 34.6937, lng: 135.5023 },
+  { zh: "關西機場", en: "Kansai International Airport", countryZh: "日本", countryEn: "Japan", lat: 34.4347, lng: 135.244, aliases: ["關西國際機場", "KIX"] },
   { zh: "京都", en: "Kyoto", countryZh: "日本", countryEn: "Japan", lat: 35.0116, lng: 135.7681 },
   { zh: "首爾", en: "Seoul", countryZh: "韓國", countryEn: "South Korea", lat: 37.5665, lng: 126.978 },
+  { zh: "仁川機場", en: "Incheon International Airport", countryZh: "韓國", countryEn: "South Korea", lat: 37.4602, lng: 126.4407, aliases: ["仁川", "ICN"] },
   { zh: "曼谷", en: "Bangkok", countryZh: "泰國", countryEn: "Thailand", lat: 13.7563, lng: 100.5018 },
+  { zh: "曼谷機場", en: "Suvarnabhumi Airport", countryZh: "泰國", countryEn: "Thailand", lat: 13.690, lng: 100.7501, aliases: ["素萬那普機場", "BKK"] },
   { zh: "新加坡", en: "Singapore", countryZh: "新加坡", countryEn: "Singapore", lat: 1.3521, lng: 103.8198 },
+  { zh: "樟宜機場", en: "Singapore Changi Airport", countryZh: "新加坡", countryEn: "Singapore", lat: 1.3644, lng: 103.9915, aliases: ["新加坡機場", "Changi Airport", "SIN"] },
   { zh: "香港", en: "Hong Kong", countryZh: "香港", countryEn: "Hong Kong", lat: 22.3193, lng: 114.1694 },
   { zh: "河內", en: "Hanoi", countryZh: "越南", countryEn: "Vietnam", lat: 21.0278, lng: 105.8342 },
+  { zh: "河內機場", en: "Noi Bai International Airport", countryZh: "越南", countryEn: "Vietnam", lat: 21.2212, lng: 105.8072, aliases: ["內排機場", "HAN"] },
+  { zh: "胡志明市", en: "Ho Chi Minh City", countryZh: "越南", countryEn: "Vietnam", lat: 10.8231, lng: 106.6297, aliases: ["胡志明", "西貢", "Saigon", "Ho Chi Minh"] },
+  { zh: "新山一機場", en: "Tan Son Nhat International Airport", countryZh: "越南", countryEn: "Vietnam", lat: 10.8188, lng: 106.6519, aliases: ["胡志明機場", "胡志明市機場", "SGN"] },
+  { zh: "峴港", en: "Da Nang", countryZh: "越南", countryEn: "Vietnam", lat: 16.0544, lng: 108.2022, aliases: ["岘港", "Danang"] },
+  { zh: "峴港機場", en: "Da Nang International Airport", countryZh: "越南", countryEn: "Vietnam", lat: 16.0439, lng: 108.1994, aliases: ["岘港機場", "DAD"] },
+  { zh: "芽莊", en: "Nha Trang", countryZh: "越南", countryEn: "Vietnam", lat: 12.2388, lng: 109.1967, aliases: ["芽庄"] },
+  { zh: "富國島", en: "Phu Quoc", countryZh: "越南", countryEn: "Vietnam", lat: 10.2899, lng: 103.984, aliases: ["富國"] },
   { zh: "峇里島", en: "Bali", countryZh: "印尼", countryEn: "Indonesia", lat: -8.4095, lng: 115.1889 },
   { zh: "雪梨", en: "Sydney", countryZh: "澳洲", countryEn: "Australia", lat: -33.8688, lng: 151.2093 },
   { zh: "紐約", en: "New York", countryZh: "美國", countryEn: "United States", lat: 40.7128, lng: -74.006 },
@@ -39,6 +59,9 @@ const CITY_DATA = [
   { zh: "羅馬", en: "Rome", countryZh: "義大利", countryEn: "Italy", lat: 41.9028, lng: 12.4964 }
 ];
 
+const storedCredits = localStorage.getItem("dd-tribu-credits");
+if (storedCredits === null || storedCredits === "3") localStorage.setItem("dd-tribu-credits", "0");
+
 const state = {
   locale: localStorage.getItem("dd-tribu-locale") || "zh",
   localeData: {},
@@ -47,7 +70,7 @@ const state = {
   planningMode: "quick",
   detailStep: 1,
   detailPlusUnlocked: localStorage.getItem("dd-tribu-detail-plus") === "true",
-  credits: Number(localStorage.getItem("dd-tribu-credits") || 3),
+  credits: Number(localStorage.getItem("dd-tribu-credits") || 0),
   quickDraft: { departure: "", destination: "", days: "" },
   detailDraft: {
     departure: "", destination: "", days: "",
@@ -110,6 +133,10 @@ function countryForCity(city) {
   return state.locale === "zh" ? `${city.countryZh} / ${city.countryEn}` : `${city.countryEn} / ${city.countryZh}`;
 }
 
+function citySearchText(city) {
+  return [city.zh, city.en, city.countryZh, city.countryEn, ...(city.aliases || [])].join(" ").toLowerCase();
+}
+
 function cityToValue(city) {
   return JSON.stringify({ label: labelForCity(city), lat: city.lat, lng: city.lng, country: countryForCity(city) });
 }
@@ -151,7 +178,7 @@ function renderLocationField({ name, label, value = "", fieldKey, required = fal
 
 function renderHome() {
   return `<main>
-    <section class="hero"><div class="page-wrap hero-grid"><div class="hero-copy"><span class="eyebrow">${t("home.eyebrow")}</span><h1>${t("home.title").replace(t("home.highlight"), `<em>${t("home.highlight")}</em>`)}</h1><p class="hero-description">${t("home.description")}</p><div class="hero-points"><span class="hero-point"><strong>0</strong> ${t("common.points")} · ${t("home.quickMode")}</span><span class="hero-point">${icon("compass", 15)} ${t("home.freeSteps")}</span><span class="hero-point">${icon("pin", 15)} ${t("location.local")}</span></div></div><div class="hero-art"><div class="sun-shape"></div><div class="route-card"><div class="route-card-top"><div><div class="route-card-kicker">${t("home.routeKicker")}</div><div class="route-card-title">${t("home.routeTitle")}</div></div><span class="route-badge">${t("home.routeBadge")}</span></div><div class="route-map"><span class="route-line"></span><span class="route-pin one"></span><span class="route-pin two"></span></div><div class="route-card-bottom"><div class="route-stats"><span class="route-stat"><small>${t("home.days")}</small><strong>05 ${t("home.daysUnit")}</strong></span><span class="route-stat"><small>${t("home.pace")}</small><strong>${t("home.balanced")}</strong></span></div>${icon("arrow", 22)}</div></div></div></div></section>
+    <section class="hero"><div class="page-wrap hero-grid"><div class="hero-copy"><span class="eyebrow">${t("home.eyebrow")}</span><h1>${t("home.title").replace(t("home.highlight"), `<em>${t("home.highlight")}</em>`)}</h1><p class="hero-description">${t("home.description")}</p><div class="hero-points"><span class="hero-point"><strong>${t("common.free")}</strong> · ${t("home.quickMode")}</span><span class="hero-point">${icon("compass", 15)} ${t("home.freeSteps")}</span><span class="hero-point">${icon("pin", 15)} ${t("location.local")}</span></div></div><div class="hero-art"><div class="sun-shape"></div><div class="route-card"><div class="route-card-top"><div><div class="route-card-kicker">${t("home.routeKicker")}</div><div class="route-card-title">${t("home.routeTitle")}</div></div><span class="route-badge">${t("home.routeBadge")}</span></div><div class="route-map"><span class="route-line"></span><span class="route-pin one"></span><span class="route-pin two"></span></div><div class="route-card-bottom"><div class="route-stats"><span class="route-stat"><small>${t("home.days")}</small><strong>05 ${t("home.daysUnit")}</strong></span><span class="route-stat"><small>${t("home.pace")}</small><strong>${t("home.balanced")}</strong></span></div>${icon("arrow", 22)}</div></div></div></div></section>
     ${renderAdSlot("topBanner", true)}
     <div class="section"><div class="page-wrap section-inner"><div class="section-heading"><div><span class="eyebrow">${t("home.plannerEyebrow")}</span><h2>${t("home.plannerTitle")}</h2><p>${t("home.plannerSubtitle")}</p></div><span class="badge badge-free">${t("home.freeBadge")}</span></div><div class="planner-layout"><div><div class="planner-card">${renderPlannerCard()}</div>${renderAdSlot("afterForm")} ${state.submittedTrip ? renderItinerary(state.submittedTrip) : ""}</div><aside>${renderAdSlot("sidebar")}</aside></div></div></div>
     <section class="section" id="faq"><div class="page-wrap section-inner"><div class="section-heading"><div><span class="eyebrow">${t("home.faqEyebrow")}</span><h2>${t("home.faqTitle")}</h2><p>${t("home.faqSubtitle")}</p></div></div>${renderFaq()}<div class="disclaimer"><h3>${t("home.disclaimerTitle")}</h3><p>${t("home.disclaimer")}</p></div></div></section>
@@ -188,7 +215,7 @@ function renderPaywall() {
 }
 
 function renderWizardActions() {
-  if (state.detailStep === 3 && !state.detailPlusUnlocked) return `<div class="wizard-actions"><button class="btn btn-ghost" type="button" data-action="prev-step">${icon("arrow", 15)} ${t("common.back")}</button><span class="form-note">${state.credits} ${state.locale === "zh" ? t("common.points") : t("common.credits")} ${t("home.available")}</span></div>`;
+  if (state.detailStep === 3 && !state.detailPlusUnlocked) return `<div class="wizard-actions"><button class="btn btn-ghost" type="button" data-action="prev-step">${icon("arrow", 15)} ${t("common.back")}</button><span class="form-note">${t("home.paidSteps")}</span></div>`;
   return `<div class="wizard-actions"><button class="btn btn-ghost" type="button" data-action="${state.detailStep === 1 ? "reset-mode" : "prev-step"}">${state.detailStep === 1 ? t("common.cancel") : `${icon("arrow", 15)} ${t("common.back")}`}</button><div class="action-group">${state.detailStep < 4 ? `<button class="btn btn-primary" type="button" data-action="next-step">${t("common.next")} ${icon("arrow", 15)}</button>` : `<button class="btn btn-orange" type="button" data-action="submit-detailed">${t("home.detailedSubmit")} ${icon("arrow", 15)}</button>`}</div></div>`;
 }
 
@@ -214,7 +241,7 @@ function renderTripsPage() {
 }
 
 function renderPricingPage() {
-  const accountGate = state.authProfile ? `<div class="account-summary"><strong>${escapeHtml(state.authProfile.email || "")}</strong><span>${t("auth.role")}：${escapeHtml(state.authProfile.role)} · ${state.authProfile.credits} ${t("common.points")}</span><button class="btn btn-ghost btn-small" type="button" data-auth-action="logout">${t("auth.logout")}</button></div>` : `<div class="login-required surface"><h3>${t("auth.loginRequired")}</h3><p>${t("auth.loginRequiredText")}</p><button class="btn btn-primary" type="button" data-nav="/login">${t("auth.login")}</button></div>`;
+  const accountGate = state.authProfile ? `<div class="account-summary"><strong>${escapeHtml(state.authProfile.email || "")}</strong><span>${t("auth.role")}：${escapeHtml(state.authProfile.role)}</span><button class="btn btn-ghost btn-small" type="button" data-auth-action="logout">${t("auth.logout")}</button></div>` : `<div class="login-required surface"><h3>${t("auth.loginRequired")}</h3><p>${t("auth.loginRequiredText")}</p><button class="btn btn-primary" type="button" data-nav="/login">${t("auth.login")}</button></div>`;
   return `<main class="page-wrap">${pageHeader(t("pricing.eyebrow"), t("pricing.title"), t("pricing.subtitle"))}${accountGate}<section class="pricing-grid"><article class="price-card surface"><span class="badge badge-paid">${t("pricing.starterBadge")}</span><h2>${t("pricing.starterTitle")}</h2><p class="price-description">${t("pricing.starterDescription")}</p><div class="price"><strong>${state.locale === "zh" ? "NT$ 99" : "US$ 3.5"}</strong><span>10 ${t("common.points")}</span></div><button class="btn btn-orange" type="button" data-package="starter">${t("pricing.submitOrder")}</button></article><article class="price-card surface featured"><span class="badge badge-paid">${t("pricing.valueBadge")}</span><h2>${t("pricing.valueTitle")}</h2><p class="price-description">${t("pricing.valueDescription")}</p><div class="price"><strong>${state.locale === "zh" ? "NT$ 399" : "US$ 12.9"}</strong><span>50 ${t("common.points")}</span></div><button class="btn btn-orange" type="button" data-package="value">${t("pricing.submitOrder")}</button></article></section><section class="content-card surface order-panel" id="order-panel" hidden><h2>${t("pricing.orderTitle")}</h2><p>${t("pricing.orderDescription")}</p><form id="topup-order-form" class="form-content"><input type="hidden" name="packageCode"/><div class="field"><label class="field-label" for="reference-last5">${t("pricing.referenceLabel")}</label><input id="reference-last5" name="referenceLast5" required maxlength="32" placeholder="${t("pricing.referencePlaceholder")}"/></div><button class="btn btn-primary" type="submit">${t("pricing.sendOrder")}</button></form></section><p class="helper-text">${t("pricing.note")}</p></main>`;
 }
 
@@ -412,11 +439,11 @@ function attachAutocomplete(input) {
       if (box) { box.classList.remove("open"); box.innerHTML = ""; }
       return;
     }
-    const matches = CITY_DATA.filter((city) => `${city.zh} ${city.en} ${city.countryZh} ${city.countryEn}`.toLowerCase().includes(query));
+    const matches = CITY_DATA.filter((city) => citySearchText(city).includes(query));
     if (matches.length) { renderSuggestions(input, matches); return; }
     timer = window.setTimeout(() => queryPhoton(input, input.value.trim()), 350);
   });
-  input.addEventListener("focus", () => { if (input.value.trim().length >= 2) { const matches = CITY_DATA.filter((city) => `${city.zh} ${city.en} ${city.countryZh} ${city.countryEn}`.toLowerCase().includes(input.value.trim().toLowerCase())); renderSuggestions(input, matches); } });
+  input.addEventListener("focus", () => { if (input.value.trim().length >= 2) { const matches = CITY_DATA.filter((city) => citySearchText(city).includes(input.value.trim().toLowerCase())); renderSuggestions(input, matches); } });
 }
 
 async function generateAndOpenPlan(input, trip, successKey) {
