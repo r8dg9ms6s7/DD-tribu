@@ -43,7 +43,7 @@ function apiHeaders(apiKey, extra = {}) {
 export function supabaseConfig(env) {
   const publicConfig = publicSupabaseConfig(env);
   const service = setting(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY");
-  if (!publicConfig.url || !service || !publicConfig.anon) throw new Error("supabase_not_configured");
+  if (!publicConfig.url || !service) throw new Error("supabase_not_configured");
   return { url: publicConfig.url, service, anon: publicConfig.anon };
 }
 
@@ -64,7 +64,9 @@ export async function supabaseAuthFetch(env, path, options = {}) {
 
 export async function supabaseFetch(env, path, options = {}, useService = true) {
   const config = supabaseConfig(env);
-  const headers = apiHeaders(useService ? config.service : config.anon, options.headers || {});
+  const apiKey = useService ? config.service : config.anon;
+  if (!apiKey) throw Object.assign(new Error("supabase_not_configured"), { status: 503 });
+  const headers = apiHeaders(apiKey, options.headers || {});
   const response = await fetch(`${config.url}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => null);
   if (!response.ok) { const error = new Error(payload?.message || payload?.error_description || "supabase_request_failed"); error.status = response.status; error.payload = payload; throw error; }
