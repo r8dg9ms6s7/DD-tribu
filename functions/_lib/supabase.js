@@ -32,9 +32,17 @@ export function publicSupabaseConfig(env) {
   };
 }
 
+function isModernApiKey(value) { return /^(sb_publishable_|sb_secret_)/.test(String(value || "")); }
+function apiHeaders(apiKey, extra = {}) {
+  const headers = { apikey: apiKey, "content-type": "application/json" };
+  // Modern Supabase keys are not JWTs. They must not be sent as Bearer tokens.
+  if (!isModernApiKey(apiKey)) headers.Authorization = `Bearer ${apiKey}`;
+  return { ...headers, ...extra };
+}
+
 export function supabaseConfig(env) {
   const publicConfig = publicSupabaseConfig(env);
-  const service = setting(env, "SUPABASE_SERVICE_ROLE_KEY", "");
+  const service = setting(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY");
   if (!publicConfig.url || !service || !publicConfig.anon) throw new Error("supabase_not_configured");
   return { url: publicConfig.url, service, anon: publicConfig.anon };
 }
@@ -42,7 +50,7 @@ export function supabaseConfig(env) {
 export async function supabaseAuthFetch(env, path, options = {}) {
   const config = publicSupabaseConfig(env);
   if (!config.url || !config.anon) throw Object.assign(new Error("supabase_not_configured"), { status: 503 });
-  const headers = { apikey: config.anon, Authorization: `Bearer ${config.anon}`, "content-type": "application/json", ...(options.headers || {}) };
+  const headers = apiHeaders(config.anon, options.headers || {});
   const response = await fetch(`${config.url}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
@@ -56,7 +64,7 @@ export async function supabaseAuthFetch(env, path, options = {}) {
 
 export async function supabaseFetch(env, path, options = {}, useService = true) {
   const config = supabaseConfig(env);
-  const headers = { apikey: useService ? config.service : config.anon, Authorization: `Bearer ${useService ? config.service : config.anon}`, "content-type": "application/json", ...(options.headers || {}) };
+  const headers = apiHeaders(useService ? config.service : config.anon, options.headers || {});
   const response = await fetch(`${config.url}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => null);
   if (!response.ok) { const error = new Error(payload?.message || payload?.error_description || "supabase_request_failed"); error.status = response.status; error.payload = payload; throw error; }
