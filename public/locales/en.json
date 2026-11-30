@@ -218,7 +218,6 @@
     "newPassword": "New password (10+ characters)",
     "signIn": "Log in",
     "signUp": "Create account",
-    "google": "Continue with Google",
     "adminBadge": "Admin only",
     "adminTitle": "Admin login",
     "adminDescription": "Admin credentials are checked on the server and never exposed as plain text in the browser. Change the password after the first login.",
@@ -232,7 +231,6 @@
     "checkEmail": "Account created. Check your email to verify it.",
     "signUpFailed": "Sign up failed. Check your email and password.",
     "invalidCredentials": "The account or password is incorrect.",
-    "notConfigured": "Member services are not configured yet. Add the Supabase environment variables.",
     "changePasswordPrompt": "First login complete. Change the admin password now."
   },
   "maintenance": {

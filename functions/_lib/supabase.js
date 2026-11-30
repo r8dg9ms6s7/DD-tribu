@@ -39,6 +39,21 @@ export function supabaseConfig(env) {
   return { url: publicConfig.url, service, anon: publicConfig.anon };
 }
 
+export async function supabaseAuthFetch(env, path, options = {}) {
+  const config = publicSupabaseConfig(env);
+  if (!config.url || !config.anon) throw Object.assign(new Error("supabase_not_configured"), { status: 503 });
+  const headers = { apikey: config.anon, Authorization: `Bearer ${config.anon}`, "content-type": "application/json", ...(options.headers || {}) };
+  const response = await fetch(`${config.url}${path}`, { ...options, headers });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const error = new Error(payload?.message || payload?.error_description || payload?.msg || "supabase_auth_failed");
+    error.status = response.status;
+    error.payload = payload;
+    throw error;
+  }
+  return payload;
+}
+
 export async function supabaseFetch(env, path, options = {}, useService = true) {
   const config = supabaseConfig(env);
   const headers = { apikey: useService ? config.service : config.anon, Authorization: `Bearer ${useService ? config.service : config.anon}`, "content-type": "application/json", ...(options.headers || {}) };

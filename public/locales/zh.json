@@ -218,7 +218,6 @@
     "newPassword": "新密碼（至少 10 個字元）",
     "signIn": "登入",
     "signUp": "註冊帳號",
-    "google": "使用 Google 一鍵登入",
     "adminBadge": "管理者專用",
     "adminTitle": "管理者登入",
     "adminDescription": "管理者帳密只在後端驗證，前端不保存明碼。首次登入後請立即修改密碼。",
@@ -232,7 +231,6 @@
     "checkEmail": "註冊成功，請檢查 Email 完成驗證。",
     "signUpFailed": "註冊失敗，請確認 Email 與密碼。",
     "invalidCredentials": "帳號或密碼不正確。",
-    "notConfigured": "會員服務尚未設定，請先完成 Supabase 環境變數。",
     "changePasswordPrompt": "首次登入成功，請立即在後台修改管理者密碼。"
   },
   "maintenance": {
