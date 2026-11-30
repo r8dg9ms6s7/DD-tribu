@@ -204,6 +204,8 @@
   },
   "auth": {
     "login": "Login",
+    "memberEntry": "Log in / Sign up",
+    "adminEntry": "Admin",
     "member": "Member",
     "role": "Member role",
     "logout": "Log out",

@@ -204,6 +204,8 @@
   },
   "auth": {
     "login": "登入",
+    "memberEntry": "登入 / 註冊",
+    "adminEntry": "管理入口",
     "member": "會員",
     "role": "會員身分",
     "logout": "登出",
