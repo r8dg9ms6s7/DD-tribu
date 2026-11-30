@@ -1,13 +1,27 @@
 let client = null;
 let runtime = { supabaseUrl: "", supabaseAnonKey: "", maintenance: { enabled: false, notice: "" }, adSlots: [] };
 
+function cleanConfigValue(value) {
+  return typeof value === "string" ? value.trim().replace(/^['"]|['"]$/g, "") : "";
+}
+
+function normalizeConfig(config = {}) {
+  return {
+    ...runtime,
+    ...config,
+    supabaseUrl: cleanConfigValue(config.supabaseUrl || config.url).replace(/\/$/, ""),
+    supabaseAnonKey: cleanConfigValue(config.supabaseAnonKey || config.anonKey || config.publishableKey)
+  };
+}
+
 export async function initAuth() {
   try {
     const response = await fetch("/api/config", { cache: "no-store" });
     if (!response.ok) throw new Error(`config_request_failed_${response.status}`);
-    const config = await response.json();
-    runtime = { ...runtime, ...config };
-    if (runtime.supabaseUrl && runtime.supabaseAnonKey && window.supabase?.createClient) {
+    runtime = normalizeConfig(await response.json());
+    const hasPublicConfig = Boolean(runtime.supabaseUrl && runtime.supabaseAnonKey);
+    const createClient = typeof window !== "undefined" && window.supabase?.createClient;
+    if (hasPublicConfig && typeof createClient === "function") {
       client = window.supabase.createClient(runtime.supabaseUrl, runtime.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     }
   } catch {}
