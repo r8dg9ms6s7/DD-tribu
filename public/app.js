@@ -118,7 +118,7 @@ function renderAdSlot(key, compact = false) {
   if (state.authProfile?.role === "vip" || state.authProfile?.role === "admin") return "";
   const runtimeKey = key === "afterForm" ? "formBottom" : key;
   const setting = getRuntimeConfig().adSlots?.find((slot) => slot.slot_key === runtimeKey);
-  if (setting && !setting.enabled) return "";
+  if (!setting?.enabled) return "";
   const label = t(`home.${key}`) || key;
   const slotId = setting?.slot_id ? ` data-ad-slot-id="${escapeHtml(setting.slot_id)}"` : "";
   const content = setting?.placeholder_mode === false && setting?.slot_id ? "" : escapeHtml(label);

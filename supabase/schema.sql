@@ -56,7 +56,7 @@ create table if not exists public.app_settings (
 
 create table if not exists public.ad_slots (
   slot_key text primary key,
-  enabled boolean not null default true,
+  enabled boolean not null default false,
   slot_id text not null default '',
   placeholder_mode boolean not null default true,
   updated_at timestamptz not null default now()
@@ -180,7 +180,7 @@ insert into public.app_settings(key, value) values
 on conflict (key) do nothing;
 
 insert into public.ad_slots(slot_key, enabled, placeholder_mode) values
-  ('topBanner', true, true), ('formBottom', true, true), ('dayBreak', true, true), ('sidebar', true, true), ('download', true, true)
+  ('topBanner', false, true), ('formBottom', false, true), ('dayBreak', false, true), ('sidebar', false, true), ('download', false, true)
 on conflict (slot_key) do nothing;
 
 insert into public.feature_rules(feature_key, cost, daily_limit, cooldown_seconds) values

@@ -19,9 +19,7 @@ export async function initAuth() {
     const response = await fetch("/api/config", { cache: "no-store" });
     if (!response.ok) throw new Error(`config_request_failed_${response.status}`);
     runtime = normalizeConfig(await response.json());
-    const hasPublicConfig = Boolean(runtime.supabaseUrl && runtime.supabaseAnonKey);
-    const createClient = typeof window !== "undefined" && window.supabase?.createClient;
-    if (hasPublicConfig && typeof createClient === "function") {
+    if (runtime.supabaseUrl && runtime.supabaseAnonKey) {
       client = window.supabase.createClient(runtime.supabaseUrl, runtime.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     }
   } catch {}
