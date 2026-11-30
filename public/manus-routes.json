@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "path": "/", "title": "DD Tribu｜DD 旅步" },
+    { "path": "/login", "title": "登入｜DD Tribu" },
+    { "path": "/trip-result", "title": "行程結果｜DD Tribu" },
+    { "path": "/my-trips", "title": "我的行程庫｜DD Tribu" },
+    { "path": "/pricing", "title": "點數中心｜DD Tribu" },
+    { "path": "/explore", "title": "靈感探索｜DD Tribu" },
+    { "path": "/admin", "title": "管理者後台｜DD Tribu" },
+    { "path": "/about", "title": "關於我們｜DD Tribu" },
+    { "path": "/privacy", "title": "隱私權政策｜DD Tribu" }
+  ]
+}
