@@ -318,7 +318,7 @@ function render() {
 }
 
 async function loadLocale() {
-  const cacheKey = `dd-tribu-locale-v2-${state.locale}`;
+  const cacheKey = `dd-tribu-locale-v3-${state.locale}`;
   const cached = localStorage.getItem(cacheKey);
   if (cached) {
     try { state.localeData = JSON.parse(cached); return; } catch { localStorage.removeItem(cacheKey); }
