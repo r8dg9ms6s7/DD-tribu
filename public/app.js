@@ -550,7 +550,31 @@ async function bindAuthEvents() {
   document.querySelectorAll("[data-order-review]").forEach((button) => button.addEventListener("click", async () => { try { await authFetch("/api/admin", { method: "POST", body: JSON.stringify({ action: "review-order", id: button.dataset.orderReview, status: button.dataset.orderStatus }) }); state.adminData = await authFetch("/api/admin"); render(); showToast(t("common.saved")); } catch { showToast(t("admin.operationFailed")); } }));
   document.querySelector("[data-maintenance-save]")?.addEventListener("click", async () => { try { await authFetch("/api/admin", { method: "POST", body: JSON.stringify({ action: "setting", key: "maintenance", value: { enabled: document.querySelector("[data-maintenance-toggle]").checked, notice: document.querySelector("[data-maintenance-notice]").value } }) }); showToast(t("common.saved")); } catch { showToast(t("admin.operationFailed")); } });
   document.querySelector("[data-anti-debug-save]")?.addEventListener("click", async () => { try { await authFetch("/api/admin", { method: "POST", body: JSON.stringify({ action: "setting", key: "anti_debug", value: { enabled: document.querySelector("[data-anti-debug-toggle]").checked } }) }); showToast(t("common.saved")); } catch { showToast(t("admin.operationFailed")); } });
-  document.querySelector("#admin-password-form")?.addEventListener("submit", async (event) => { event.preventDefault(); const password = new FormData(event.currentTarget).get("password"); try { const response = await fetch("/api/admin-login", { method: "PUT", headers: { "content-type": "application/json", Authorization: `Bearer ${localStorage.getItem("dd-admin-token")}` }, body: JSON.stringify({ password }) }); const payload = await response.json().catch(() => ({})); if (!response.ok) throw Object.assign(new Error(payload.error || "password_update_failed"), payload); showToast(t("common.saved")); event.currentTarget.reset(); localStorage.removeItem("dd-admin-token"); navigate("/login"); } catch { event.currentTarget.reset(); showToast(t("admin.operationFailed")); } });
+  document.querySelector("#admin-password-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector("button[type=submit]");
+    const password = new FormData(form).get("password");
+    const originalLabel = button?.textContent || "";
+    if (button) { button.disabled = true; button.textContent = state.locale === "zh" ? "儲存中…" : "Saving…"; }
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("/api/admin-login", { method: "PUT", headers: { "content-type": "application/json", Authorization: `Bearer ${localStorage.getItem("dd-admin-token")}` }, body: JSON.stringify({ password }), signal: controller.signal });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw Object.assign(new Error(payload.error || "password_update_failed"), payload);
+      showToast(t("common.saved"));
+      form.reset();
+      localStorage.removeItem("dd-admin-token");
+      navigate("/login");
+    } catch (error) {
+      form.reset();
+      showToast(error.name === "AbortError" ? (state.locale === "zh" ? "連線逾時，請稍後再試。" : "The request timed out. Please try again.") : t("admin.operationFailed"));
+    } finally {
+      window.clearTimeout(timeout);
+      if (button?.isConnected) { button.disabled = false; button.textContent = originalLabel; }
+    }
+  });
   document.querySelectorAll("[data-ad-save]").forEach((button) => button.addEventListener("click", async () => { const key = button.dataset.adSave; try { await authFetch("/api/admin", { method: "POST", body: JSON.stringify({ action: "ad", slotKey: key, enabled: document.querySelector(`[data-ad-enabled="${key}"]`).checked, slotId: document.querySelector(`[data-ad-slot="${key}"]`).value, placeholderMode: document.querySelector(`[data-ad-placeholder="${key}"]`).checked }) }); showToast(t("common.saved")); } catch { showToast(t("admin.operationFailed")); } }));
   document.querySelectorAll("[data-rule-save]").forEach((button) => button.addEventListener("click", async () => { const key = button.dataset.ruleSave; try { await authFetch("/api/admin", { method: "POST", body: JSON.stringify({ action: "feature", featureKey: key, enabled: true, cost: Number(document.querySelector(`[data-rule-cost="${key}"]`).value), dailyLimit: Number(document.querySelector(`[data-rule-limit="${key}"]`).value), cooldownSeconds: Number(document.querySelector(`[data-rule-cooldown="${key}"]`).value) }) }); showToast(t("common.saved")); } catch { showToast(t("admin.operationFailed")); } }));
 }

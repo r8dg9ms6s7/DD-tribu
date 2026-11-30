@@ -6,6 +6,12 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.tile.openstreetmap.fr; connect-src 'self' https://generativelanguage.googleapis.com https://photon.komoot.io https://*.tile.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
+/app.js
+  Cache-Control: no-cache
+
+/styles.css
+  Cache-Control: no-cache
+
 /api/*
   Cache-Control: no-store
   X-Content-Type-Options: nosniff
