@@ -3,7 +3,10 @@ let runtime = { supabaseUrl: "", supabaseAnonKey: "", maintenance: { enabled: fa
 
 export async function initAuth() {
   try {
-    runtime = await fetch("/api/config", { cache: "no-store" }).then((response) => response.json());
+    const response = await fetch("/api/config", { cache: "no-store" });
+    if (!response.ok) throw new Error(`config_request_failed_${response.status}`);
+    const config = await response.json();
+    runtime = { ...runtime, ...config };
     if (runtime.supabaseUrl && runtime.supabaseAnonKey && window.supabase?.createClient) {
       client = window.supabase.createClient(runtime.supabaseUrl, runtime.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     }

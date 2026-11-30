@@ -17,9 +17,26 @@ export async function sha256Hex(value) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function setting(env, primary, fallback) {
+  for (const key of [primary, fallback]) {
+    const value = env?.[key];
+    if (typeof value === "string" && value.trim()) return value.trim().replace(/^['"]|['"]$/g, "");
+  }
+  return "";
+}
+
+export function publicSupabaseConfig(env) {
+  return {
+    url: setting(env, "SUPABASE_URL", "VITE_SUPABASE_URL").replace(/\/$/, ""),
+    anon: setting(env, "SUPABASE_ANON_KEY", "VITE_SUPABASE_ANON_KEY")
+  };
+}
+
 export function supabaseConfig(env) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !env.SUPABASE_ANON_KEY) throw new Error("supabase_not_configured");
-  return { url: env.SUPABASE_URL.replace(/\/$/, ""), service: env.SUPABASE_SERVICE_ROLE_KEY, anon: env.SUPABASE_ANON_KEY };
+  const publicConfig = publicSupabaseConfig(env);
+  const service = setting(env, "SUPABASE_SERVICE_ROLE_KEY", "");
+  if (!publicConfig.url || !service || !publicConfig.anon) throw new Error("supabase_not_configured");
+  return { url: publicConfig.url, service, anon: publicConfig.anon };
 }
 
 export async function supabaseFetch(env, path, options = {}, useService = true) {
@@ -39,7 +56,7 @@ export function bearer(request) {
 export async function requireUser(request, env) {
   const token = bearer(request);
   if (!token) { const error = new Error("missing_token"); error.status = 401; throw error; }
-  const user = await supabaseFetch(env, "/auth/v1/user", { headers: { Authorization: `Bearer ${token}`, apikey: env.SUPABASE_ANON_KEY } }, false);
+  const user = await supabaseFetch(env, "/auth/v1/user", { headers: { Authorization: `Bearer ${token}`, apikey: publicSupabaseConfig(env).anon } }, false);
   const profiles = await supabaseFetch(env, `/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=id,email,display_name,role,credits,force_password_change,ads_hidden`, {}, true);
   return { user, profile: profiles?.[0] || { id: user.id, email: user.email, role: "free", credits: 0, force_password_change: false, ads_hidden: false }, token };
 }
